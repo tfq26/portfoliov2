@@ -3,6 +3,7 @@
 	import { fade, type TransitionConfig } from 'svelte/transition';
 	import { crossfade } from 'svelte/transition';
 	import CloseIcon from './CloseIcon.svelte';
+	import { cn } from '$lib/utils';
 	import { useOutsideClick } from './useOutsideClick';
 	import type { ExpandableCard } from './types';
 
@@ -50,7 +51,7 @@
 						height="48"
 						src={activeCard.src}
 						alt={activeCard.title}
-						class="h-full w-full object-contain"
+						class={cn('h-full w-full object-contain', activeCard.src.includes('openai') && 'dark:invert')}
 					/>
 				</div>
 				<div>
@@ -92,10 +93,17 @@
 			</div>
 
 			{#if activeCard.tags?.length}
-				<div class="mt-5 flex flex-wrap gap-1.5 border-t border-[var(--border)] pt-4">
-					{#each activeCard.tags as tag}
-						<span class="tech-chip">{tag}</span>
-					{/each}
+				<div class="mt-5 border-t border-[var(--border)] pt-4">
+					<ul class="grid grid-cols-2 gap-x-6 gap-y-2">
+						{#each activeCard.tags as tag, idx}
+							<li class="flex items-center gap-2.5 border-b border-[var(--border)]/60 pb-2 text-sm text-[var(--fg)]">
+								<span class="font-mono text-[11px] text-[var(--fg-muted)]">
+									{String(idx + 1).padStart(2, '0')}
+								</span>
+								<span>{tag}</span>
+							</li>
+						{/each}
+					</ul>
 				</div>
 			{/if}
 		</div>

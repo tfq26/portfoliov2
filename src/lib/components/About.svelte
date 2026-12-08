@@ -39,14 +39,14 @@
 				style="--reveal-delay: 60ms"
 			>
 				<p>
-					I'm a Computer Science student at the University of Texas at Dallas with a focus on
-					architecting scalable, high-performance applications. I care about what happens behind
-					the interface: clear data models, resilient services, and systems that stay understandable
-					as they grow.
+					I'm a Computer Science student at the University of Texas at Dallas, graduating in December
+					2026, and a Software Development Engineer at ARGO Data. I live in Richardson, Texas and
+					build cloud infrastructure, AI agent systems, and full-stack applications.
 				</p>
 				<p>
-					Lately, that means cloud-native development on Azure and integrating AI into products in
-					ways that solve real workflow problems rather than adding noise.
+					My recent projects include Lyra and Gram, a multi-provider AI gateway and local-first coding
+					workspace, and Olympus, an AI-driven cloud provisioning tool that turns requests into
+					repeatable Terraform workflows.
 				</p>
 			</div>
 
@@ -56,7 +56,7 @@
 			>
 				<div>
 					<p class="font-mono text-xs text-[var(--fg-muted)]">Education</p>
-					<p class="mt-1 text-sm font-medium text-[var(--fg)]">B.S. Computer Science · UT Dallas</p>
+					<p class="mt-1 text-sm font-medium text-[var(--fg)]">B.S. Computer Science · UT Dallas · Expected Dec 2026</p>
 				</div>
 				<img
 					src="https://upload.wikimedia.org/wikipedia/commons/7/7c/UT_Dallas_2_Color_Emblem_-_SVG_Brand_Identity_File.svg"

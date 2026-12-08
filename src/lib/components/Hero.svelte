@@ -77,7 +77,7 @@
 	<div class="section-shell relative z-10">
 		<div class="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
 			<div class="max-w-2xl">
-				<p class="reveal section-label mb-4 sm:mb-5">Software Engineer · Richardson, TX</p>
+				<p class="reveal section-label mb-4 sm:mb-5">Software Development Engineer · Richardson, TX</p>
 
 				<h1
 					class="reveal text-[2.15rem] font-semibold leading-[1.08] tracking-[-0.035em] text-[var(--fg)] sm:text-5xl md:text-[3.25rem]"
@@ -91,8 +91,8 @@
 					style="--reveal-delay: 120ms"
 				>
 					I'm <span class="font-medium text-[var(--fg)]">Taufeeq Ali</span>, a Computer Science student
-					at the University of Texas at Dallas focused on scalable web applications, resilient backend
-					services, and practical AI tooling.
+					at the University of Texas at Dallas graduating in December 2026. I build cloud and AI
+					software, including agent tooling and infrastructure automation.
 				</p>
 
 				<div

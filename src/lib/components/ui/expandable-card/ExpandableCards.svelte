@@ -97,50 +97,39 @@
 				in:receive|local={{ key: cardKey(card.title) }}
 				out:send|local={{ key: cardKey(card.title) }}
 			>
-				<div class="flex items-start justify-between gap-4">
-					<div class="flex items-start gap-3.5">
-						<div class="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-2">
+				<div class="flex items-start gap-3.5">
+					<div class="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-2">
 							<img
 								width="44"
 								height="44"
 								src={card.src}
 								alt={card.title}
-								class="h-full w-full object-contain"
+								class={cn('h-full w-full object-contain', card.src.includes('openai') && 'dark:invert')}
 							/>
-						</div>
-						<div class="min-w-0">
-							<div class="flex items-center gap-2">
-								<h3 class="font-semibold tracking-tight text-[var(--fg)]">
-									{card.title}
-								</h3>
-								{#if card.badge}
-									<span class="font-mono text-[11px] text-[var(--fg-muted)]">
-										{card.badge}
-									</span>
-								{/if}
-							</div>
-							<p class="mt-0.5 text-sm text-[var(--fg-secondary)]">
-								{card.description}
-							</p>
-						</div>
 					</div>
-
-					<span class="inline-flex size-8 shrink-0 items-center justify-center rounded-md border border-[var(--border)] text-[var(--fg-secondary)] transition-colors group-hover:border-[var(--border-strong)] group-hover:bg-[var(--bg)] group-hover:text-[var(--fg)]">
-						<svg class="size-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
-							<path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M7 7h10v10" />
-						</svg>
-					</span>
+					<div class="min-w-0">
+						<div class="flex items-center gap-2">
+							<h3 class="font-semibold tracking-tight text-[var(--fg)]">
+								{card.title}
+							</h3>
+							{#if card.badge}
+								<span class="font-mono text-[11px] text-[var(--fg-muted)]">
+									{card.badge}
+								</span>
+							{/if}
+						</div>
+						<p class="mt-0.5 text-sm text-[var(--fg-secondary)]">
+							{card.description}
+						</p>
+					</div>
 				</div>
 
 				{#if card.tags?.length}
-					<div class="flex flex-wrap gap-1.5 border-t border-[var(--border)] pt-3.5">
-						{#each card.tags.slice(0, 5) as tag}
-							<span class="tech-chip">{tag}</span>
-						{/each}
-						{#if card.tags.length > 5}
-							<span class="tech-chip">+{card.tags.length - 5}</span>
-						{/if}
-					</div>
+					<p class="truncate border-t border-[var(--border)] pt-3 font-mono text-xs text-[var(--fg-muted)]">
+						{card.tags.slice(0, 4).join(' · ')}{card.tags.length > 4
+							? ` · +${card.tags.length - 4}`
+							: ''}
+					</p>
 				{/if}
 			</div>
 		{/if}

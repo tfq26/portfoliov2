@@ -40,13 +40,13 @@
 			src: '/icons/generated/react.svg',
 			tags: [
 				'React',
+				'React Router',
 				'Svelte',
 				'Vue.js',
-				'Next.js',
 				'TypeScript',
 				'Tailwind CSS',
-				'Vite',
-				'Accessibility'
+				'MapLibre GL JS',
+				'HTML/CSS'
 			],
 			content:
 				'<p>Building responsive, accessible interfaces with strong type safety and clean component boundaries.</p><p>Experienced in migrating legacy frontends to modern frameworks (Svelte 5, Vue.js, React) while keeping bundle sizes lean and interactions crisp.</p>'
@@ -57,17 +57,31 @@
 			description: 'APIs, services, and data storage',
 			src: '/icons/generated/nodejs.svg',
 			tags: [
-				'Node.js',
-				'Express',
 				'Java',
-				'.NET 8',
+				'C#',
+				'Go',
+				'Rust',
+				'C++',
+				'.NET',
+				'EF Core',
+				'TypeScript',
+				'Hono',
+				'Drizzle ORM',
+				'Node.js',
+				'Bun',
 				'REST APIs',
-				'GraphQL',
+				'WebSockets',
+				'SSE',
 				'PostgreSQL',
-				'MongoDB'
+				'MongoDB',
+				'SQLite',
+				'MySQL',
+				'DuckDB',
+				'SurrealDB',
+				'BigQuery'
 			],
 			content:
-				'<p>Designing resilient backend services, clear API contracts, and relational or document data models built for scale.</p><p>Production experience across .NET 8, Node.js, PostgreSQL, and Cosmos DB supporting high-throughput enterprise workflows.</p>'
+				'<p>Building modular APIs, event-driven services, and applications across typed and systems languages.</p><p>Recent work spans .NET, TypeScript, Bun, Rust, and data systems including PostgreSQL, MongoDB, and SQLite.</p>'
 		},
 		{
 			badge: '03',
@@ -77,15 +91,26 @@
 			tags: [
 				'Azure',
 				'AWS',
+				'Amazon Bedrock',
+				'AWS Lambda',
+				'Amazon S3',
+				'Amazon EC2',
+				'Cloudflare Workers',
+				'Cloudflare D1',
+				'Cloudflare R2',
+				'Azure Cosmos DB',
+				'Git',
+				'GitHub',
+				'GitOps',
+				'Terraform',
 				'Docker',
-				'Kubernetes',
-				'CI/CD',
-				'Serverless',
-				'Firebase',
-				'Observability'
+				'Linux',
+				'Infrastructure as Code',
+				'Cloud deployment',
+				'Telemetry and monitoring'
 			],
 			content:
-				'<p>Shipping containerized services and edge-deployed web apps with automated CI/CD pipelines and production observability.</p><p>Focused on Azure cloud-native architectures, Docker workflows, and Cloudflare edge infrastructure.</p>'
+				'<p>Building cloud infrastructure and automation across AWS, Azure, and Cloudflare.</p><p>Recent work includes AWS agent services, Terraform provisioning workflows, containerized applications, and production telemetry.</p>'
 		},
 		{
 			badge: '04',
@@ -93,17 +118,17 @@
 			description: 'Applied models and retrieval pipelines',
 			src: '/icons/generated/openai.svg',
 			tags: [
-				'OpenAI',
-				'Gemini',
-				'Azure AI Foundry',
-				'LangChain',
-				'RAG',
-				'Embeddings',
-				'Vector Search',
-				'Evaluation'
+				'AI agent development',
+				'Amazon Bedrock',
+				'Cloudflare Workers AI',
+				'Multi-provider AI routing',
+				'AI failover',
+				'Claude Code',
+				'Infrastructure provisioning',
+				'Credential redaction'
 			],
 			content:
-				'<p>Integrating foundation models into products with grounded retrieval (RAG), structured outputs, and natural-language data querying.</p><p>Focused on measurable reliability, bring-your-own-model flexibility, and practical user workflows.</p>'
+				'<p>Building AI agent tools and multi-provider routing for reliable, safe code and infrastructure workflows.</p><p>Recent work includes real-time failover, isolated task execution, credential redaction, and reviewable infrastructure changes.</p>'
 		}
 	];
 </script>

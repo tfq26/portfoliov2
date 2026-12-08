@@ -1,30 +1,32 @@
 [
   {
+    "id": "argo-engineer",
+    "label": "Aug 2025 — Present",
+    "role": "Software Development Engineer",
+    "company": "ARGO Data",
+    "location": "Richardson, TX",
+    "description": "Building and maintaining customer-facing and internal production software for enterprise operations and support teams.",
+    "highlights": [
+      "Built customizable monitoring panels for log volume, server telemetry, signed-in users, request routing, and customer branch status.",
+      "Implemented real-time user-session and request-routing panels using sockets and listeners to surface process and routing health.",
+      "Rebuilt an internal production web application with Vue.js and .NET 9, using signals, sockets, and charting libraries.",
+      "Containerized services and built a MongoDB logging pipeline, load-tested with 12,000–20,000 logs per application over ten minutes.",
+      "Shipped UI improvements and production fixes on a Scrum team using Jira and QA testing."
+    ],
+    "technologies": [".NET 9", "Vue.js", "MongoDB", "Docker", "WebSockets", "Telemetry"]
+  },
+  {
     "id": "argo-intern",
-    "label": "Jun — Aug 2025",
+    "label": "Jun 2025 — Aug 2025",
     "role": "Software Development Intern",
     "company": "ARGO Data",
     "location": "Richardson, TX",
-    "description": "Supported critical infrastructure for major banking customers on the Early Detection & Monitoring Service team.",
+    "description": "Developed features and improvements for ARGO's legacy .NET web application and production support tools.",
     "highlights": [
-      "Built a customer map with MapLibre.js to visualize 10,000+ office locations with real-time status indicators.",
-      "Developed an alerts dashboard for monitoring production alerts across days, servers, and cumulative totals.",
-      "Helped begin the migration of a legacy internal tool to .NET 8 and Vue.js."
+      "Extended the legacy web application with customer map, alerting, and checklist tools for support staff.",
+      "Addressed usability and performance issues using direct feedback from the support team.",
+      "Worked with the Systems Management Team on production fixes and UI improvements."
     ],
-    "technologies": [".NET", "ASP.NET", "JavaScript", "Vue.js", "MapLibre"]
-  },
-  {
-    "id": "argo-apprentice",
-    "label": "Aug 2025 — Jan 2026",
-    "role": "Software Engineering Apprentice",
-    "company": "ARGO Data",
-    "location": "Richardson, TX",
-    "description": "Following the internship, I joined the Base Software Team to architect modern features and improve the scalability of ARGO's flagship banking platforms.",
-    "highlights": [
-      "Led the graphing engine migration from ApexCharts to Highcharts for more consistent, performant dashboards.",
-      "Engineered a Process Routing Panel that gives customers real-time administrative control over server-side processes.",
-      "Partnered with senior architects on high-priority features and critical production bugs in an Agile team."
-    ],
-    "technologies": [".NET 8+", "React", "PostgreSQL", "Docker", "Azure"]
+    "technologies": [".NET", "JavaScript", "MapLibre GL JS", "Monitoring", "QA"]
   }
 ]

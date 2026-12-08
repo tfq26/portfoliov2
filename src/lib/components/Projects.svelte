@@ -13,111 +13,47 @@
 		image: string;
 		tags: string[];
 		highlights: string[];
-		link: string;
+		link?: string;
 		demo?: string;
 		screenshots?: string[];
 	};
 
 	const projects: Project[] = [
 		{
-			id: 'pegasus',
-			title: 'Pegasus Intelligence',
-			category: 'Data Workspace · AI',
-			status: 'Beta',
+			id: 'lyra-gram',
+			title: 'Lyra and Gram',
+			category: 'AI Agents · Developer Tools',
+			status: 'Completed · Nov 2026',
 			description:
-				'A data workspace that merges database management with natural-language querying and AI-assisted dashboards.',
+				'A local-first coding workspace paired with a cloud gateway and agent harness for reliable multi-provider AI coding workflows.',
 			detail:
-				'Pegasus transforms raw data into a dynamic visual workspace. Ask questions in plain English, generate SQL and tables on the fly, build shareable dashboards, and bring your own model inside a spreadsheet-inspired interface.',
-			image:
-				'https://images.unsplash.com/photo-1756965812897-3f4c2a6c242c?auto=format&fit=crop&w=1600&q=85',
-			tags: ['Vue.js', 'PostgreSQL', 'AI Querying', 'Vercel'],
-			highlights: [
-				'Natural-language querying that returns SQL, tables, and visualizations.',
-				'Real-time collaborative dashboards with a spreadsheet-familiar workflow.',
-				'Bring-your-own-model architecture for flexible AI infrastructure.'
-			],
-			link: 'https://github.com/tfq26/pegasus',
-			demo: 'https://pegasus-ui-chi.vercel.app',
-			screenshots: ['/images/pegasus1.webp', '/images/pegasus2.webp', '/images/pegasus3.webp']
-		},
-		{
-			id: 'libra',
-			title: 'Libra Assistant',
-			category: 'Azure AI · Q&A',
-			status: 'Live',
-			description:
-				'A technical troubleshooting and Q&A engine built on Azure AI for grounded, context-aware guidance in distributed systems.',
-			detail:
-				'Libra pairs a focused Vue.js interface with Azure AI Foundry and cloud storage to process technical questions and return precise, grounded answers.',
-			image:
-				'https://images.unsplash.com/photo-1755441172753-ac9b90dcd930?auto=format&fit=crop&w=1400&q=85',
-			tags: ['Vue.js', 'Azure AI Foundry', 'Cosmos DB', 'Firebase'],
-			highlights: [
-				'Azure AI grounding for precise troubleshooting responses.',
-				'Secure query processing with Firebase authentication and Cosmos DB.',
-				'Clean, distraction-free interface for complex technical questions.'
-			],
-			link: 'https://github.com/tfq26/libra',
-			demo: 'https://libra-swart.vercel.app/',
-			screenshots: ['/images/libra1.webp', '/images/libra2.webp', '/images/libra3.webp']
-		},
-		{
-			id: 'toros',
-			title: 'Toros',
-			category: 'Full Stack · Events',
-			status: 'In Development',
-			description:
-				'A pickleball tournament platform for organizing live events, managing brackets, and keeping players in sync.',
-			detail:
-				'Toros combines live event management, bracket updates, and a full-stack architecture built with React, Node.js, Express, and MongoDB.',
-			image:
-				'https://images.unsplash.com/photo-1778180883807-19962eda4d99?auto=format&fit=crop&w=1400&q=85',
-			tags: ['React', 'Node.js', 'MongoDB', 'Express'],
-			highlights: [
-				'Live tournament organization with a responsive event workflow.',
-				'Full-stack React and Node.js architecture backed by MongoDB.',
-				'Built for real-time clarity during active match play.'
-			],
-			link: 'https://github.com/tfq26/toros',
-			screenshots: ['/images/Toros.webp']
-		},
-		{
-			id: 'janus',
-			title: 'Janus Vault',
-			category: 'Security · Infrastructure',
-			status: 'Case Study',
-			description:
-				'A credential management system and infrastructure vault designed for handling sensitive enterprise secrets.',
-			detail:
-				'Janus Vault focuses on clear access controls, credential lifecycle workflows, and infrastructure-friendly automation for secret rotation.',
+				'Gram is a local-first coding workspace built with TypeScript, React, and Tauri/Rust. Lyra is an authenticated TypeScript and Bun cloud gateway and agent harness using the AWS Strands Agents SDK. Together, they use multi-provider failover and isolated task execution to improve availability and prevent unsafe concurrent code edits. Developers can inspect diffs and revert changes, while credential redaction and zero-data-retention policies protect code.',
 			image:
 				'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=85',
-			tags: ['Security', 'Secrets', 'Infrastructure'],
+			tags: ['TypeScript', 'React', 'Tauri', 'Rust', 'Bun', 'AWS Strands Agents SDK'],
 			highlights: [
-				'Credential lifecycle design with clear access boundaries.',
-				'Infrastructure-friendly workflows for secret rotation and access.',
-				'Security model tailored for practical day-to-day engineering.'
-			],
-			link: 'https://github.com/tfq26'
+				'Built an intelligent multi-provider router that shifts traffic away from degraded or rate-limited LLM endpoints.',
+				'Isolated agent tasks to prevent unsafe concurrent code edits and support automated codebase verification.',
+				'Added diff review, revert controls, credential redaction, and zero-data-retention protections.'
+			]
 		},
 		{
-			id: 'tempo',
-			title: 'Tempo Browser',
-			category: 'Rust · Systems',
-			status: 'Case Study',
+			id: 'olympus',
+			title: 'Olympus',
+			category: 'Cloud · Infrastructure Automation',
+			status: 'Completed · Aug 2026',
 			description:
-				'A minimalist, performance-focused browser built with Rust and Lit featuring deterministic startup and resource visibility.',
+				'An AI-driven cloud provisioning tool that turns natural-language requests into repeatable Terraform workflows.',
 			detail:
-				'Tempo explores browser restraint: a lean interaction shell, deterministic startup path, and transparent visibility into session resource consumption.',
+				'Olympus provides self-service provisioning across core compute and storage services. Its orchestration layer connects natural-language agent requests to standardized Terraform configurations, enabling repeatable infrastructure changes and reducing reliance on manual console workflows.',
 			image:
 				'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=85',
-			tags: ['Rust', 'Lit', 'Performance', 'Systems'],
+			tags: ['Terraform', 'AWS', 'Cloud Provisioning', 'AI Agents', 'Infrastructure as Code'],
 			highlights: [
-				'Deterministic startup path engineered for consistency.',
-				'Minimal interaction shell that keeps page content in focus.',
-				'Runtime resource awareness for everyday browsing.'
-			],
-			link: 'https://github.com/tfq26'
+				'Enabled self-service provisioning for core compute and storage services.',
+				'Translated natural-language agent requests into standardized Terraform configurations.',
+				'Improved consistency and reduced DevOps bottlenecks with repeatable workflows.'
+			]
 		}
 	];
 
@@ -324,14 +260,16 @@
 							</button>
 
 							<div class="flex items-center gap-4 text-xs font-medium text-[var(--fg-secondary)]">
-								<a
-									href={project.link}
-									target="_blank"
-									rel="noreferrer"
-									class="inline-flex min-h-11 items-center transition-colors hover:text-[var(--fg)] sm:min-h-0"
-								>
-									GitHub
-								</a>
+								{#if project.link}
+									<a
+										href={project.link}
+										target="_blank"
+										rel="noreferrer"
+										class="inline-flex min-h-11 items-center transition-colors hover:text-[var(--fg)] sm:min-h-0"
+									>
+										GitHub
+									</a>
+								{/if}
 								{#if project.demo}
 									<a
 										href={project.demo}
@@ -474,14 +412,16 @@
 			</div>
 
 			<div class="flex items-center justify-end gap-2.5 border-t border-[var(--border)] px-5 py-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-4">
-				<a
-					href={selectedProject.link}
-					target="_blank"
-					rel="noreferrer"
-					class="secondary-button min-h-11 flex-1 text-xs sm:min-h-0 sm:flex-none"
-				>
-					Source code
-				</a>
+				{#if selectedProject.link}
+					<a
+						href={selectedProject.link}
+						target="_blank"
+						rel="noreferrer"
+						class="secondary-button min-h-11 flex-1 text-xs sm:min-h-0 sm:flex-none"
+					>
+						Source code
+					</a>
+				{/if}
 				{#if selectedProject.demo}
 					<a
 						href={selectedProject.demo}
