@@ -54,6 +54,63 @@
 				'Translated natural-language agent requests into standardized Terraform configurations.',
 				'Improved consistency and reduced DevOps bottlenecks with repeatable workflows.'
 			]
+		},
+		{
+			id: 'pegasus',
+			title: 'Pegasus',
+			category: 'AI · Data Workspace',
+			status: 'Public Repository',
+			description:
+				'An AI-native data workspace combining natural-language database queries, spreadsheet analysis, and collaborative dashboards.',
+			detail:
+				'Pegasus connects SQL and SurrealQL databases to a spreadsheet-style analysis workflow. Its AI can generate queries, formulas, and visualizations, while shared workspaces provide live presence, saved sessions, role-based access, and subscription support.',
+			image: '/images/pegasus1.webp',
+			tags: ['Vue 3', 'Bun', 'SurrealDB', 'Pinia', 'Tailwind CSS', 'Playwright'],
+			highlights: [
+				'Query data in plain English and generate SQL or SurrealQL with charts and dashboards.',
+				'Built a spreadsheet engine with AI formulas and database-result integration.',
+				'Added shared workspaces with live presence, auto-save, and role-based access.'
+			],
+			link: 'https://github.com/tfq26/Pegasus',
+			screenshots: ['/images/pegasus1.webp', '/images/pegasus2.webp', '/images/pegasus3.webp']
+		},
+		{
+			id: 'draco',
+			title: 'Draco',
+			category: 'Cloud · Governance · GitOps',
+			status: 'Public Repository',
+			description:
+				'A cloud governance and observability platform that detects infrastructure changes and prepares Terraform remediations for review.',
+			detail:
+				'Draco combines a .NET 9 API and CLI with a React governance portal. It discovers cloud resources, uses Google Gemini to explain infrastructure changes, and can generate Terraform fixes and pull requests for human review. The portal brings inventory, costs, workflows, and AI insights together.',
+			image:
+				'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1600&q=85',
+			tags: ['.NET 9', 'React', 'Google Gemini', 'Terraform', 'PostgreSQL', 'GitOps'],
+			highlights: [
+				'Discovered and tracked cloud resources across providers.',
+				'Analyzed infrastructure changes and generated Terraform pull requests for review.',
+				'Built a governance portal for resource inventory, costs, workflows, and AI insights.'
+			],
+			link: 'https://github.com/tfq26/Draco'
+		},
+		{
+			id: 'ahamkara',
+			title: 'Ahamkara Engine',
+			category: 'C++20 · Rendering · Networking',
+			status: 'Public Repository',
+			description:
+				'A custom C++20 game engine and multiplayer tech demo with an authoritative server and a growing real-time renderer.',
+			detail:
+				'The network prototype sends player input over UDP at about 60 Hz and returns authoritative server snapshots. The engine is organized into core, networking, platform, rendering, and runtime libraries, with recent work on image-based lighting, reflection probes, SSAO, color grading, and level-of-detail batching.',
+			image:
+				'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1600&q=85',
+			tags: ['C++20', 'CMake', 'UDP', 'GLFW', 'Rendering', 'Ninja'],
+			highlights: [
+				'Built a dedicated authoritative server and client networking skeleton over UDP.',
+				'Designed modular engine libraries for core, networking, platform, rendering, and runtime.',
+				'Added IBL and reflection probes, SSAO and anti-aliasing, color grading, and LOD batching.'
+			],
+			link: 'https://github.com/tfq26/Project-Ahamkara'
 		}
 	];
 

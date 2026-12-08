@@ -35,11 +35,11 @@
 			</ul>
 		{/if}
 
-		<div class="mt-5 flex flex-wrap gap-1.5">
-			{#each item.technologies as tech}
-				<span class="tech-chip">{tech}</span>
-			{/each}
-		</div>
+		{#if item.technologies?.length}
+			<p class="mt-5 font-mono text-xs text-[var(--fg-muted)]">
+				{item.technologies.join(' · ')}
+			</p>
+		{/if}
 	</article>
 {/snippet}
 

@@ -35,100 +35,101 @@
 	const skillCards: ExpandableCard[] = [
 		{
 			badge: '01',
-			title: 'Frontend',
-			description: 'Interfaces and component architecture',
+			title: 'Languages & Frontend',
+			description: 'Programming languages, web frameworks, and interface tools',
 			src: '/icons/generated/react.svg',
-			tags: [
-				'React',
-				'React Router',
-				'Svelte',
-				'Vue.js',
-				'TypeScript',
-				'Tailwind CSS',
-				'MapLibre GL JS',
-				'HTML/CSS'
-			],
-			content:
-				'<p>Building responsive, accessible interfaces with strong type safety and clean component boundaries.</p><p>Experienced in migrating legacy frontends to modern frameworks (Svelte 5, Vue.js, React) while keeping bundle sizes lean and interactions crisp.</p>'
-		},
-		{
-			badge: '02',
-			title: 'Backend',
-			description: 'APIs, services, and data storage',
-			src: '/icons/generated/nodejs.svg',
 			tags: [
 				'Java',
 				'C#',
+				'TypeScript',
 				'Go',
 				'Rust',
 				'C++',
+				'SQL',
+				'JavaScript',
+				'React',
+				'React Router',
+				'Vue.js',
+				'Svelte',
+				'Tailwind CSS',
+				'MapLibre GL JS',
+				'HTML',
+				'CSS'
+			],
+			content:
+				'<p>Programming across Java, C#, TypeScript, Go, Rust, C++, SQL, and JavaScript.</p><p>Building web interfaces with React, React Router, Vue.js, Svelte, Tailwind CSS, and MapLibre GL JS.</p>'
+		},
+		{
+			badge: '02',
+			title: 'Backend & Data',
+			description: 'Services, APIs, and database systems',
+			src: '/icons/generated/nodejs.svg',
+			tags: [
 				'.NET',
 				'EF Core',
-				'TypeScript',
 				'Hono',
-				'Drizzle ORM',
 				'Node.js',
 				'Bun',
 				'REST APIs',
 				'WebSockets',
-				'SSE',
+				'Server-Sent Events (SSE)',
+				'Drizzle ORM',
 				'PostgreSQL',
 				'MongoDB',
 				'SQLite',
 				'MySQL',
 				'DuckDB',
 				'SurrealDB',
-				'BigQuery'
+				'BigQuery',
+				'Cloudflare D1',
+				'Cloudflare R2',
+				'Azure Cosmos DB'
 			],
 			content:
-				'<p>Building modular APIs, event-driven services, and applications across typed and systems languages.</p><p>Recent work spans .NET, TypeScript, Bun, Rust, and data systems including PostgreSQL, MongoDB, and SQLite.</p>'
+				'<p>Developing APIs and services with .NET, EF Core, Hono, Node.js, Bun, WebSockets, and server-sent events.</p><p>Working with relational, document, and analytical databases including PostgreSQL, MongoDB, SQLite, DuckDB, and BigQuery.</p>'
 		},
 		{
 			badge: '03',
 			title: 'Cloud & Infrastructure',
-			description: 'Deployment, containers, and reliability',
+			description: 'Cloud platforms, provisioning, and delivery tools',
 			src: '/icons/generated/azure.svg',
 			tags: [
-				'Azure',
 				'AWS',
-				'Amazon Bedrock',
+				'Azure',
 				'AWS Lambda',
 				'Amazon S3',
 				'Amazon EC2',
-				'Cloudflare Workers',
-				'Cloudflare D1',
-				'Cloudflare R2',
-				'Azure Cosmos DB',
+				'Docker',
+				'Terraform',
+				'Linux',
 				'Git',
 				'GitHub',
-				'GitOps',
-				'Terraform',
-				'Docker',
-				'Linux',
 				'Infrastructure as Code',
+				'Cloud infrastructure provisioning',
 				'Cloud deployment',
-				'Telemetry and monitoring'
+				'Git worktrees'
 			],
 			content:
-				'<p>Building cloud infrastructure and automation across AWS, Azure, and Cloudflare.</p><p>Recent work includes AWS agent services, Terraform provisioning workflows, containerized applications, and production telemetry.</p>'
+				'<p>Provisioning and deploying cloud infrastructure across AWS, Azure, and Cloudflare.</p><p>Using Terraform, Docker, Linux, and Git-based workflows to manage infrastructure and application delivery.</p>'
 		},
 		{
 			badge: '04',
-			title: 'AI & Data',
-			description: 'Applied models and retrieval pipelines',
+			title: 'AI & Operations',
+			description: 'Agent systems, reliability, and team delivery',
 			src: '/icons/generated/openai.svg',
 			tags: [
-				'AI agent development',
 				'Amazon Bedrock',
 				'Cloudflare Workers AI',
-				'Multi-provider AI routing',
-				'AI failover',
 				'Claude Code',
-				'Infrastructure provisioning',
-				'Credential redaction'
+				'AI agent development',
+				'Multi-provider AI routing and failover',
+				'Telemetry and monitoring dashboards',
+				'Real-time monitoring',
+				'Scrum',
+				'QA testing'
 			],
 			content:
-				'<p>Building AI agent tools and multi-provider routing for reliable, safe code and infrastructure workflows.</p><p>Recent work includes real-time failover, isolated task execution, credential redaction, and reviewable infrastructure changes.</p>'
+				'<p>Developing AI agents and multi-provider routing with failover across model endpoints.</p><p>Applying telemetry, real-time monitoring, Scrum, and QA testing to operational software and cloud systems.</p>'
 		}
 	];
 </script>
