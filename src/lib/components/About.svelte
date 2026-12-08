@@ -22,8 +22,8 @@
 
 <section id="about" class="w-full border-t border-[var(--border)] py-14 sm:py-28">
 	<div class="section-shell">
-		<div class="max-w-3xl">
-			<div class="reveal">
+		<div class="w-full">
+			<div class="reveal max-w-3xl">
 				<p class="section-label mb-3 sm:mb-4">About</p>
 				<h2 class="text-2xl font-semibold tracking-[-0.03em] text-[var(--fg)] sm:text-4xl">
 					<EncryptedText
@@ -35,7 +35,7 @@
 				</h2>
 			</div>
 			<div
-				class="reveal mt-5 space-y-4 text-[15px] leading-relaxed text-[var(--fg-secondary)] sm:mt-6 sm:text-base"
+				class="reveal mt-5 max-w-3xl space-y-4 text-[15px] leading-relaxed text-[var(--fg-secondary)] sm:mt-6 sm:text-base"
 				style="--reveal-delay: 60ms"
 			>
 				<p>

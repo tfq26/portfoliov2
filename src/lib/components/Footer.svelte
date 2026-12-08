@@ -1,5 +1,7 @@
 <script lang="ts">
-	import { EncryptedText } from '$lib/components/ui/encrypted-text';
+	import { FlipWords } from '$lib/components/ui/flip-words';
+
+	const words = ['engineering roles.', 'collaborations.', 'hard problems.', 'scalable systems.'];
 
 	const contactLinks = [
 		{ label: 'Email', href: 'mailto:taufeeq2608@gmail.com' },
@@ -12,25 +14,19 @@
 </script>
 
 <footer class="w-full border-t border-[var(--border)] bg-[var(--bg)] pb-[env(safe-area-inset-bottom)]">
-	<div class="section-shell py-12 sm:py-20">
-		<div class="reveal flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end sm:gap-8">
-			<div class="max-w-xl">
-				<p class="section-label mb-3">Contact</p>
-				<h2 class="text-2xl font-semibold tracking-[-0.025em] text-[var(--fg)] sm:text-3xl">
-					<EncryptedText
-						text="Open to engineering roles and collaborations."
-						encryptedClassName="text-neutral-500"
-						revealedClassName="dark:text-white text-black"
-						revealDelayMs={35}
-					/>
+	<div class="w-full px-5 py-7 sm:px-8 sm:py-9 lg:px-10">
+		<div class="reveal flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center sm:gap-6">
+			<div>
+				<h2 class="text-xl font-semibold tracking-[-0.025em] text-[var(--fg)] sm:text-2xl">
+					Open to<FlipWords {words} className="px-1.5" />
 				</h2>
-				<p class="mt-3 text-[15px] leading-relaxed text-[var(--fg-secondary)] sm:text-base">
+				<p class="mt-1.5 text-sm leading-relaxed text-[var(--fg-secondary)]">
 					If you're working on thoughtful software, infrastructure, or applied AI, feel free to
 					reach out.
 				</p>
 			</div>
 
-			<a href="mailto:taufeeq2608@gmail.com" class="primary-button min-h-11 w-full shrink-0 sm:min-h-0 sm:w-auto">
+			<a href="mailto:taufeeq2608@gmail.com" class="primary-button min-h-10 w-full shrink-0 sm:min-h-0 sm:w-auto">
 				Get in touch
 				<svg class="size-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
 					<path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M7 7h10v10" />
@@ -39,7 +35,7 @@
 		</div>
 
 		<div
-			class="reveal mt-10 flex flex-col gap-4 border-t border-[var(--border)] pt-7 sm:mt-12 sm:flex-row sm:items-center sm:justify-between sm:pt-8"
+			class="reveal mt-6 flex flex-col gap-3 border-t border-[var(--border)] pt-5 sm:flex-row sm:items-center sm:justify-between"
 			style="--reveal-delay: 90ms"
 		>
 			<p class="font-mono text-xs text-[var(--fg-muted)]">
