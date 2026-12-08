@@ -16,7 +16,7 @@
 	stroke-width="2"
 	stroke-linecap="round"
 	stroke-linejoin="round"
-	class="h-4 w-4 text-black"
+	class="h-4 w-4 text-black dark:text-white"
 	aria-hidden="true"
 >
 	<path stroke="none" d="M0 0h24v24H0z" fill="none" />

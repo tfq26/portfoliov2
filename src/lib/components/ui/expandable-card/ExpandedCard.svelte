@@ -71,7 +71,7 @@
 			<button
 				type="button"
 				aria-label="Close"
-				class="inline-flex size-9 shrink-0 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--bg)] text-[var(--fg-secondary)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--fg)]"
+				class="inline-flex size-9 shrink-0 items-center justify-center rounded-md text-black transition-colors hover:bg-[var(--bg-hover)] dark:text-white"
 				in:fade={{ duration: reduceMotion ? 0 : 150 }}
 				out:fade={{ duration: reduceMotion ? 0 : 50 }}
 				onclick={onclose}
