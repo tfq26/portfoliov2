@@ -1,34 +1,53 @@
 <script lang="ts">
 	import Timeline from './Timeline.svelte';
-    import experience from '$lib/content/experience.json';
+	import { EncryptedText } from '$lib/components/ui/encrypted-text';
+	import experience from '$lib/content/experience.json';
 </script>
 
-{#snippet renderItem(item: any)}
-    <div class="reveal group relative flex flex-col py-4">
-        <h3 class="mb-2 text-2xl font-bold tracking-tight text-white transition-colors group-hover:text-brand-gold md:text-3xl">
-            {item.role}
-        </h3>
-        <div class="mb-5 text-lg font-medium text-white/60 md:mb-6 md:text-xl">{item.company}</div>
-        
-        <p class="mb-8 max-w-2xl text-base leading-relaxed text-white/40 md:mb-10 md:text-lg">
-            {item.description}
-        </p>
+{#snippet renderItem(item: (typeof experience)[number])}
+	<article class="reveal border-t border-[var(--border)] pt-6 md:pt-7">
+		<div class="flex flex-col gap-1">
+			<p class="font-mono text-xs text-[var(--fg-muted)]">
+				{item.company} · {item.location}
+			</p>
+			<h3 class="text-lg font-semibold tracking-[-0.02em] text-[var(--fg)] sm:text-2xl">
+				<EncryptedText
+					text={item.role}
+					encryptedClassName="text-neutral-500"
+					revealedClassName="dark:text-white text-black"
+					revealDelayMs={40}
+				/>
+			</h3>
+		</div>
 
-        <div class="flex flex-wrap gap-3">
-            {#each item.technologies as tech}
-                <span class="text-[10px] font-bold uppercase tracking-widest text-white/20 border border-white/5 px-4 py-2 rounded-full bg-white/[0.02]">
-                    {tech}
-                </span>
-            {/each}
-        </div>
-    </div>
+		<p class="mt-3.5 text-[15px] leading-relaxed text-[var(--fg-secondary)] sm:mt-4 sm:text-base">
+			{item.description}
+		</p>
+
+		{#if item.highlights?.length}
+			<ul class="mt-4 space-y-2.5">
+				{#each item.highlights as highlight}
+					<li class="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--fg-secondary)]">
+						<span class="mt-2 size-1 shrink-0 rounded-full bg-[var(--fg-muted)]" aria-hidden="true"></span>
+						<span>{highlight}</span>
+					</li>
+				{/each}
+			</ul>
+		{/if}
+
+		<div class="mt-5 flex flex-wrap gap-1.5">
+			{#each item.technologies as tech}
+				<span class="tech-chip">{tech}</span>
+			{/each}
+		</div>
+	</article>
 {/snippet}
 
-<section id="experience" class="relative w-full bg-black">
-	<Timeline 
-        title="Timeline of Experience" 
-        description="A timeline of my growth in the industry, from initial internships to architectural leadership in academic and professional projects."
-        items={experience}
-        {renderItem}
-    />
+<section id="experience" class="w-full border-t border-[var(--border)] py-14 sm:py-28">
+	<Timeline
+		title="Experience"
+		description="From supporting critical banking infrastructure to architecting modern features for enterprise platforms."
+		items={experience}
+		{renderItem}
+	/>
 </section>

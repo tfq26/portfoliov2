@@ -1,98 +1,66 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import type { Snippet } from 'svelte';
+	import { EncryptedText } from '$lib/components/ui/encrypted-text';
 
-	let { 
-        items = [], 
-        title = "", 
-        description = "",
-        renderItem
-    } = $props();
+	type TimelineItem = {
+		id: string;
+		label: string;
+		location?: string;
+	};
 
-	let timelineRef: HTMLElement | null = $state(null);
-	let height = $state(0);
-	let scrollProgress = $state(0);
-
-	onMount(() => {
-		const updateHeight = () => {
-			if (timelineRef) {
-				height = timelineRef.getBoundingClientRect().height;
-			}
-		};
-
-		const handleScroll = () => {
-			if (timelineRef) {
-				const rect = timelineRef.getBoundingClientRect();
-				const windowHeight = window.innerHeight;
-				const start = rect.top;
-				const end = rect.bottom;
-				
-                // Calculate progress from 10% of window to 50%
-                const progress = (windowHeight * 0.1 - start) / (end - start);
-				scrollProgress = Math.min(Math.max(progress, 0), 1);
-			}
-		};
-
-		updateHeight();
-		window.addEventListener('scroll', handleScroll);
-		window.addEventListener('resize', updateHeight);
-
-		return () => {
-			window.removeEventListener('scroll', handleScroll);
-			window.removeEventListener('resize', updateHeight);
-		};
-	});
+	let {
+		items = [],
+		title = '',
+		description = '',
+		renderItem
+	}: {
+		items: TimelineItem[];
+		title?: string;
+		description?: string;
+		renderItem?: Snippet<[any]>;
+	} = $props();
 </script>
 
-<div class="w-full bg-black font-sans md:px-10">
-	<div class="mx-auto w-full max-w-none px-4 py-20 sm:px-6 md:px-8 lg:px-10">
-		<h2 class="mb-6 max-w-4xl text-4xl font-bold tracking-tighter text-white min-[380px]:text-5xl md:mb-8 md:text-7xl">
-			{title}
+<div class="section-shell">
+	<div class="reveal max-w-2xl">
+		<p class="section-label mb-3 sm:mb-4">Work history</p>
+		<h2 class="text-2xl font-semibold tracking-[-0.03em] text-[var(--fg)] sm:text-4xl">
+			<EncryptedText
+				text={title}
+				encryptedClassName="text-neutral-500"
+				revealedClassName="dark:text-white text-black"
+				revealDelayMs={50}
+			/>
 		</h2>
-		<p class="max-w-2xl text-base leading-relaxed text-white/40 md:text-xl">
-			{description}
-		</p>
+		{#if description}
+			<p class="mt-3 text-[15px] leading-relaxed text-[var(--fg-secondary)] sm:mt-4 sm:text-base">
+				{description}
+			</p>
+		{/if}
 	</div>
 
-	<div bind:this={timelineRef} class="relative z-0 mx-auto w-full max-w-none pb-20">
+	<ol class="mt-8 space-y-7 sm:mt-12 md:space-y-10">
 		{#each items as item, index}
-			<div class="flex justify-start pt-12 md:gap-10 md:pt-40">
-				<div
-					class="sticky top-40 z-40 flex max-w-xs flex-col items-center self-start md:w-full md:flex-row lg:max-w-sm"
-				>
-					<div
-						class="absolute left-3 flex size-10 items-center justify-center rounded-full bg-black md:left-3"
-					>
-						<div
-							class="size-4 rounded-full border border-white/10 bg-white/5 p-2"
-						></div>
+			<li class="grid gap-2.5 md:grid-cols-[200px_1fr] md:gap-10">
+				<div class="reveal md:pt-6" style="--reveal-delay: {index * 70}ms">
+					<div class="flex items-center justify-between gap-2 md:sticky md:top-24 md:block">
+						<p class="font-mono text-xs font-medium text-[var(--fg)]">
+							{item.label}
+						</p>
+						{#if item.location}
+							<p class="font-mono text-xs text-[var(--fg-muted)] md:mt-1">
+								{item.location}
+							</p>
+						{/if}
 					</div>
-					<h3
-						class="hidden text-xl font-bold text-white/20 md:block md:pl-20 md:text-5xl"
-                        style:color={scrollProgress > (index / items.length) ? 'white' : 'rgba(255,255,255,0.2)'}
-                        style:transition="color 0.5s ease"
-					>
-						{item.label}
-					</h3>
 				</div>
-				
-                <div class="relative w-full pl-16 pr-4 md:pl-4">
-                    {#if renderItem}
-                        {@render renderItem(item)}
-                    {/if}
-                </div>
-			</div>
-		{/each}
 
-		<!-- Timeline Line -->
-		<div
-			style:height="{height}px"
-			class="absolute left-8 top-0 w-[2px] overflow-hidden bg-gradient-to-b from-transparent via-white/10 to-transparent md:left-8"
-		>
-			<div
-				class="absolute inset-x-0 top-0 w-[2px] rounded-full bg-gradient-to-t from-brand-gold via-blue-500 to-transparent transition-all duration-300"
-				style:height="{scrollProgress * 100}%"
-                style:opacity={scrollProgress > 0 ? 1 : 0}
-			></div>
-		</div>
-	</div>
+				<div class="reveal min-w-0" style="--reveal-delay: {index * 70 + 50}ms">
+					{#if renderItem}
+						{@render renderItem(item)}
+					{/if}
+				</div>
+			</li>
+		{/each}
+	</ol>
 </div>

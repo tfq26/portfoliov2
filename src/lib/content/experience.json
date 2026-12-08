@@ -1,18 +1,30 @@
 [
-	{
-		"id": "argo-intern",
-		"label": "Summer 2025",
-		"role": "Software Development Intern",
-		"company": "ARGO Data",
-		"description": "Supported critical infrastructure for major banking customers on the Early Detection & Monitoring Service team.",
-		"technologies": [".NET", "JavaScript", "Vue.js", "MapLibre"]
-	},
-	{
-		"id": "argo-apprentice",
-		"label": "2025 - 2026",
-		"role": "Software Engineering Apprentice",
-		"company": "ARGO Data",
-		"description": "Following an exceptional internship performance, I focus on architecting modern features and enhancing the scalability of flagship banking platforms.",
-		"technologies": [".NET 8+", "React", "PostgreSQL", "Docker"]
-	}
+  {
+    "id": "argo-intern",
+    "label": "Jun — Aug 2025",
+    "role": "Software Development Intern",
+    "company": "ARGO Data",
+    "location": "Richardson, TX",
+    "description": "Supported critical infrastructure for major banking customers on the Early Detection & Monitoring Service team.",
+    "highlights": [
+      "Built a customer map with MapLibre.js to visualize 10,000+ office locations with real-time status indicators.",
+      "Developed an alerts dashboard for monitoring production alerts across days, servers, and cumulative totals.",
+      "Helped begin the migration of a legacy internal tool to .NET 8 and Vue.js."
+    ],
+    "technologies": [".NET", "ASP.NET", "JavaScript", "Vue.js", "MapLibre"]
+  },
+  {
+    "id": "argo-apprentice",
+    "label": "Aug 2025 — Jan 2026",
+    "role": "Software Engineering Apprentice",
+    "company": "ARGO Data",
+    "location": "Richardson, TX",
+    "description": "Following the internship, I joined the Base Software Team to architect modern features and improve the scalability of ARGO's flagship banking platforms.",
+    "highlights": [
+      "Led the graphing engine migration from ApexCharts to Highcharts for more consistent, performant dashboards.",
+      "Engineered a Process Routing Panel that gives customers real-time administrative control over server-side processes.",
+      "Partnered with senior architects on high-priority features and critical production bugs in an Agile team."
+    ],
+    "technologies": [".NET 8+", "React", "PostgreSQL", "Docker", "Azure"]
+  }
 ]

@@ -1,50 +1,63 @@
 <script lang="ts">
+	import { EncryptedText } from '$lib/components/ui/encrypted-text';
+
 	const contactLinks = [
-		{
-			label: 'LinkedIn',
-			href: 'https://linkedin.com/in/taufeeq-ali',
-			icon: 'https://api.iconify.design/logos:linkedin-icon.svg'
-		},
-		{
-			label: 'Resume',
-			href: '/Software Development Resume 2026.pdf',
-			icon: 'https://api.iconify.design/vscode-icons:file-type-pdf2.svg'
-		},
-		{
-			label: 'Email',
-			href: 'mailto:taufeeq2608@gmail.com',
-			icon: 'https://api.iconify.design/material-symbols:mail-outline.svg?color=white'
-		},
-		{
-			label: 'GitHub',
-			href: 'https://github.com/tfq26',
-			icon: 'https://api.iconify.design/simple-icons:github.svg?color=white'
-		}
+		{ label: 'Email', href: 'mailto:taufeeq2608@gmail.com' },
+		{ label: 'GitHub', href: 'https://github.com/tfq26' },
+		{ label: 'LinkedIn', href: 'https://linkedin.com/in/taufeeq-ali' },
+		{ label: 'Resume', href: '/Software Development Resume 2026.pdf' }
 	];
+
+	const year = new Date().getFullYear();
 </script>
 
-<footer class="relative w-full overflow-hidden border-t border-white/10 bg-black px-4 py-12 sm:px-6 md:py-16">
-	<div class="mx-auto flex w-full max-w-7xl flex-col gap-10">
-		<div class="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-			<div>
-				<a href="#home" class="text-2xl font-bold tracking-tighter text-white">
-					Taufeeq <span class="text-yellow-500">Ali</span>
-				</a>
+<footer class="w-full border-t border-[var(--border)] bg-[var(--bg)] pb-[env(safe-area-inset-bottom)]">
+	<div class="section-shell py-12 sm:py-20">
+		<div class="reveal flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end sm:gap-8">
+			<div class="max-w-xl">
+				<p class="section-label mb-3">Contact</p>
+				<h2 class="text-2xl font-semibold tracking-[-0.025em] text-[var(--fg)] sm:text-3xl">
+					<EncryptedText
+						text="Open to engineering roles and collaborations."
+						encryptedClassName="text-neutral-500"
+						revealedClassName="dark:text-white text-black"
+						revealDelayMs={35}
+					/>
+				</h2>
+				<p class="mt-3 text-[15px] leading-relaxed text-[var(--fg-secondary)] sm:text-base">
+					If you're working on thoughtful software, infrastructure, or applied AI, feel free to
+					reach out.
+				</p>
 			</div>
 
-			<div class="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:justify-end">
+			<a href="mailto:taufeeq2608@gmail.com" class="primary-button min-h-11 w-full shrink-0 sm:min-h-0 sm:w-auto">
+				Get in touch
+				<svg class="size-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+					<path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M7 7h10v10" />
+				</svg>
+			</a>
+		</div>
+
+		<div
+			class="reveal mt-10 flex flex-col gap-4 border-t border-[var(--border)] pt-7 sm:mt-12 sm:flex-row sm:items-center sm:justify-between sm:pt-8"
+			style="--reveal-delay: 90ms"
+		>
+			<p class="font-mono text-xs text-[var(--fg-muted)]">
+				© {year} Taufeeq Ali · Richardson, TX
+			</p>
+
+			<nav class="flex flex-wrap gap-x-5 gap-y-1 sm:gap-x-6 sm:gap-y-2" aria-label="Footer navigation">
 				{#each contactLinks as link}
 					<a
 						href={link.href}
 						target={link.href.startsWith('http') ? '_blank' : undefined}
 						rel={link.href.startsWith('http') ? 'noreferrer' : undefined}
-						class="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-5 py-3 text-[10px] font-bold uppercase tracking-widest text-white/60 transition hover:border-white/20 hover:bg-white/[0.07] hover:text-white"
+						class="inline-flex min-h-10 items-center text-xs font-medium text-[var(--fg-secondary)] transition-colors hover:text-[var(--fg)] sm:min-h-0"
 					>
-						<img src={link.icon} alt="" class="size-4 object-contain" aria-hidden="true" />
 						{link.label}
 					</a>
 				{/each}
-			</div>
+			</nav>
 		</div>
 	</div>
 </footer>

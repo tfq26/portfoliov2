@@ -1,113 +1,209 @@
 /* stylelint-disable */
 @import "tailwindcss";
-/* @theme */
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-brand-gold: #eab308;
-  --color-brand-blue: #3b82f6;
-  --color-brand-purple: #8b5cf6;
-  --color-bg-dark: #000000;
-  --color-bg-card: #0a0a0a;
-  --color-border-subtle: rgba(255, 255, 255, 0.05);
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 :root {
-  --bg-dark: #000000;
-  --text-primary: #ffffff;
-  --text-secondary: #a1a1aa;
-  --accent-gold: #d4af37;
-  --accent-blue: #3b82f6;
-  --glass-bg: rgba(255, 255, 255, 0.02);
-  --glass-border: rgba(255, 255, 255, 0.05);
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-subtle: #fafafa;
+  --bg-elevated: #ffffff;
+  --bg-hover: #f4f4f5;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --fg: #09090b;
+  --fg-secondary: #52525b;
+  --fg-muted: #71717a;
+  --accent-bg: #09090b;
+  --accent-fg: #ffffff;
+  --accent-hover: #27272a;
+  --selection-bg: #09090b;
+  --selection-fg: #ffffff;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #09090b;
+  --bg-subtle: #111113;
+  --bg-elevated: #141416;
+  --bg-hover: #1c1c1f;
+  --border: #27272a;
+  --border-strong: #3f3f46;
+  --fg: #fafafa;
+  --fg-secondary: #a1a1aa;
+  --fg-muted: #71717a;
+  --accent-bg: #fafafa;
+  --accent-fg: #09090b;
+  --accent-hover: #e4e4e7;
+  --selection-bg: #fafafa;
+  --selection-fg: #09090b;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
     overflow-x: hidden;
+    background-color: var(--bg);
+    color: var(--fg);
   }
 
   body {
-    @apply bg-black text-white font-sans antialiased selection:bg-white/20;
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    color: var(--fg);
     margin: 0;
     padding: 0;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    transition: background-color 180ms ease, color 180ms ease;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    @apply tracking-tighter font-bold;
+  ::selection {
+    background-color: var(--selection-bg);
+    color: var(--selection-fg);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--fg);
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 3px;
   }
 }
 
 @layer components {
-  .glass-card {
-    @apply bg-[#0a0a0a] border border-white/5 rounded-2xl overflow-hidden transition-all duration-500;
+  .section-shell {
+    @apply relative mx-auto w-full max-w-5xl px-5 sm:px-8;
   }
 
-  .glass-card:hover {
-    @apply border-white/10 bg-white/[0.03];
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
   }
 
-  .text-gradient-white {
-    @apply bg-clip-text text-transparent bg-gradient-to-b from-white to-white/40;
+  .surface-card {
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    transition: border-color 180ms ease, background-color 180ms ease;
   }
 
-  .glow-border {
-    position: relative;
+  .surface-card:hover {
+    border-color: var(--border-strong);
   }
 
-  .glow-border::before {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-    z-index: -1;
-    border-radius: inherit;
-    transition: opacity 0.5s;
-    opacity: 0;
+  .primary-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-medium transition-colors duration-150;
+    background-color: var(--accent-bg);
+    color: var(--accent-fg);
   }
 
-  .glow-border:hover::before {
-    opacity: 1;
+  .primary-button:hover {
+    background-color: var(--accent-hover);
+  }
+
+  .secondary-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-medium transition-colors duration-150;
+    background-color: transparent;
+    color: var(--fg);
+    border: 1px solid var(--border);
+  }
+
+  .secondary-button:hover {
+    background-color: var(--bg-hover);
+    border-color: var(--border-strong);
+  }
+
+  .tech-chip {
+    @apply inline-flex items-center rounded-md px-2.5 py-1 font-mono text-xs transition-colors duration-150;
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border);
+    color: var(--fg-secondary);
+  }
+
+  .skip-link {
+    @apply fixed left-4 top-4 z-[100] -translate-y-24 rounded-md px-4 py-2.5 text-xs font-medium transition-transform focus:translate-y-0;
+    background-color: var(--accent-bg);
+    color: var(--accent-fg);
   }
 }
 
-/* Custom Scrollbar */
+/* Subtle scroll reveals */
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+.js .reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: black;
+  background: var(--bg);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1a1a1a;
-  border-radius: 10px;
+  background: var(--border-strong);
+  border-radius: 999px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #2a2a2a;
-}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-/* Animations */
-@keyframes float {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-5px); }
-  100% { transform: translateY(0px); }
-}
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 
-.animate-float {
-  animation: float 8s ease-in-out infinite;
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.reveal.active {
-  opacity: 1;
-  transform: translateY(0);
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
